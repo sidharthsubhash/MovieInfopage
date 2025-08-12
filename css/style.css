@@ -1,0 +1,247 @@
+/* === CSS Custom Properties (Theme Variables) === */
+:root {
+    --ferrari-red: #D40000;
+    --ford-blue: #003478;
+    --dark-bg: #0d1117;      /* A modern, dark background color */
+    --card-bg: #161b22;      /* A slightly lighter dark for cards */
+    --border-color: #30363d; /* A subtle border color */
+    --text-light: #e6edf3;    /* A soft, easy-to-read white */
+    --text-muted: #848d97;   /* A muted grey for secondary text */
+}
+
+/* === Global Styles & Resets === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.7;
+}
+
+/* === Typography === */
+h1, h2, h3, h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 5rem;
+    /* A cool gradient effect blending the Ford and Ferrari colors */
+    background: linear-gradient(90deg, var(--ford-blue) 40%, var(--ferrari-red) 60%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 10px;
+}
+
+h2 {
+    font-size: 3.5rem;
+    color: var(--text-light);
+    border-bottom: 3px solid var(--ferrari-red);
+    display: inline-block;
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+}
+
+h3 {
+    color: var(--text-light);
+    font-size: 1.5rem;
+}
+
+h4 {
+    color: var(--text-muted);
+}
+
+p {
+    color: var(--text-muted);
+}
+
+/* === Header & Footer Styling === */
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header .subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: -10px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 50px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+}
+
+footer .studio-logo {
+    max-width: 150px;
+    margin-bottom: 15px;
+    opacity: 0.6;
+}
+
+/* === Main Section Layout === */
+main > section {
+    padding: 60px 10%; /* Provides spacing around each section */
+    text-align: center;
+}
+
+/* === Banner Section === */
+#banner {
+    background-image: url('../images/banner.jpg');
+    background-size: cover;
+    background-position: center 70%; /* Positions the image slightly lower */
+    background-attachment: fixed; /* Creates a cool parallax effect on scroll */
+    height: 60vh;
+    position: relative;
+    padding: 0;
+}
+
+#banner .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(13, 17, 23, 1), rgba(13, 17, 23, 0.2));
+}
+
+/* === Synopsis Section === */
+#synopsis p {
+    max-width: 800px; /* Makes long text easier to read */
+    margin: 0 auto 20px auto;
+    text-align: justify;
+    font-size: 1.1rem;
+}
+
+/* === Cast Section (Flexbox Grid) === */
+.cast-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px; /* Space between the cards */
+}
+
+.cast-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    width: 220px;
+    text-align: center;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cast-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 32px rgba(212, 0, 0, 0.3); /* Red glow on hover */
+}
+
+.cast-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.cast-card h3 {
+    margin: 20px 0 5px 0;
+}
+
+.cast-card p {
+    padding-bottom: 20px;
+    font-size: 1rem;
+}
+
+/* === Reviews Section === */
+.reviews-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.review-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--ford-blue); /* Blue accent on the left */
+    padding: 25px;
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.review-header h4 {
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+.review-card .stars {
+    font-size: 1.2rem;
+    color: var(--ferrari-red);
+}
+
+/* === Where to Watch Section === */
+#watch ul {
+    list-style: none;
+    padding: 0;
+}
+
+#watch li {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 15px 25px;
+    max-width: 500px;
+    margin: 10px auto;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#watch li:hover {
+    background-color: var(--ford-blue);
+}
+
+/* === Responsive Design === */
+
+/* For Tablets */
+@media (max-width: 992px) {
+    h1 { font-size: 4rem; }
+    h2 { font-size: 3rem; }
+    main > section { padding: 50px 5%; }
+}
+
+/* For Mobile Phones */
+@media (max-width: 768px) {
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2.5rem; margin-bottom: 30px; }
+    #synopsis p { text-align: left; }
+    
+    .review-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
